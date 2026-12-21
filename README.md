@@ -1,43 +1,28 @@
-[← Mario Di Cristofano](../README.md)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/timing.png">
+  <img src="./assets/timing.gif" width="100%" alt="How long is 1 ms? Across 1,024 samples each on Linux, the median wait was 1.086 ms in C++ and 1.088 ms in Node.js.">
+</picture>
 
-# How long is a one-millisecond wait?
+# Mario Di Cristofano
 
-Two short programs request a 1 ms delay 1,024 times each. One blocks a C++ thread. The other schedules a Node.js callback. Both measure elapsed time from just before the request to the first clock reading after it returns or fires.
+**Web developer · Rome, Italy** · [LinkedIn](https://www.linkedin.com/in/mario-di-cristofano-b485b8321)
 
-![Stacked traces of elapsed times for C++ and Node.js](../assets/timing.png)
+I build web applications with **TypeScript** and **JavaScript**. I use **React** and **Next.js** for the interface, and **Node.js** and **NestJS** for APIs.
 
-### One run on Linux x86_64
+**When I click a button, where does the time go?** I want to follow a request from the browser, through the network, down to the moment Linux schedules a thread.
 
-| Program | Median | 99th percentile | Maximum | Raw samples |
-| --- | ---: | ---: | ---: | --- |
-| [C++17](sleep.cpp) | 1.086 ms | 2.180 ms | 113.428 ms | [cpp.csv](cpp.csv) |
-| [Node.js](timer.mjs) | 1.088 ms | 2.973 ms | 6.620 ms | [node.csv](node.csv) |
+## The spike behind the banner
 
-The most interesting row in the C++ file is **sample 405** (line 406 including the header). The clock advanced by **113,427,928 ns**. A median alone would hide that pause.
+Each line above represents 64 waits. In the C++ run, the median was **1.086 ms**. Sample **#405** took **113.428 ms**. What happened during that gap?
 
-Each panel reads from back to front, with 64 consecutive samples per line, left to right. The seventh orange line contains sample 405 at position 21. Height shows deviation from 1 ms on a compressed scale, using `sign(d) × log10(1 + 100 × abs(d))` for deviation d in milliseconds. Lines can obscure each other. The moving highlight is decorative.
+[Explore the experiment](./lab/README.md) · [C++ source](./lab/sleep.cpp) · [Node.js source](./lab/timer.mjs)
 
-### What can we infer?
+## What I want to learn next
 
-[std::this_thread::sleep_for](https://en.cppreference.com/w/cpp/thread/sleep_for) specifies a minimum wait. A thread can still wait for CPU time after its timer expires. [Node.js timers](https://nodejs.org/api/timers.html#settimeoutcallback-delay-args) schedule callbacks without promising an exact firing time. Two callbacks here arrived in less than 1 ms.
+I’m starting with **C++**, **Linux (Ubuntu)** and **networking**. My first goal is to send a message between two local processes over TCP and measure the round trip.
 
-These programs exercise different mechanisms. They ran sequentially in a Linux execution environment with uncontrolled load, using GCC 14.2 and Node.js 24.24.0. No warm-up samples were discarded. Neither program records scheduler events, so the cause of the long pause is unknown. This run cannot establish which language is faster or predict worst-case latency.
+Longer term, I want to explore low-latency systems, high-performance computing (HPC) and embedded software.
 
-### Repeat on Ubuntu
+---
 
-With g++, Node.js and Python 3 installed, run these commands from this directory. The new files leave the original samples intact.
-
-```bash
-g++ -std=c++17 -O2 -pthread sleep.cpp -o sleep-test
-./sleep-test > local-cpp.csv
-node timer.mjs > local-node.csv
-python3 summary.py local-cpp.csv local-node.csv
-```
-
-To check the published numbers, run `python3 summary.py cpp.csv node.csv`. The median averages the two middle readings. The 99th percentile uses nearest rank.
-
-### Next question
-
-How much of a long wait occurs after the thread becomes runnable? A follow-up could record scheduler wake-ups and context switches alongside the elapsed times, then compare the outliers with the trace.
-
-[Linux timer notes](https://man7.org/linux/man-pages/man2/nanosleep.2.html) · [Back to profile](../README.md)
+For permissions and restrictions, see each repository’s license and disclaimer. Please ask before commercial use or redistribution.
