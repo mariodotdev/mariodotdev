@@ -1,28 +1,32 @@
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/timing.png">
-  <img src="./assets/timing.gif" width="100%" alt="How long is 1 ms? Across 1,024 samples each on Linux, the median wait was 1.086 ms in C++ and 1.088 ms in Node.js.">
+  <img src="./assets/timing.gif" width="100%" alt="Recorded waits on Linux. For a requested delay of 1 ms, the median was 1.086 ms in C++ and 1.088 ms in Node.js.">
 </picture>
 
 # Mario Di Cristofano
 
 **Web developer · Rome, Italy** · [LinkedIn](https://www.linkedin.com/in/mario-di-cristofano-b485b8321)
 
-I build web applications with **TypeScript** and **JavaScript**. I use **React** and **Next.js** for the interface, and **Node.js** and **NestJS** for APIs.
+I build web applications with TypeScript and JavaScript. I use React and Next.js for user interfaces and Node.js and NestJS for APIs.
 
-**When I click a button, where does the time go?** I want to follow a request from the browser, through the network, down to the moment Linux schedules a thread.
+One question keeps drawing me deeper into systems programming. **What happens between a click and a response?**
 
-## The spike behind the banner
+## Below the Surface
 
-Each line above represents 64 waits. In the C++ run, the median was **1.086 ms**. Sample **#405** took **113.428 ms**. What happened during that gap?
+I’m learning C++ on Linux by exploring questions that come up in web development. The first is about timers.
 
-[Explore the experiment](./lab/README.md) · [C++ source](./lab/sleep.cpp) · [Node.js source](./lab/timer.mjs)
+### 01 · How long does a one-millisecond wait last?
 
-## What I want to learn next
+In one run on Linux, a C++ thread requested a 1 ms pause 1,024 times. The median wait was **1.086 ms**, but sample **#405** took **113.428 ms**.
 
-I’m starting with **C++**, **Linux (Ubuntu)** and **networking**. My first goal is to send a message between two local processes over TCP and measure the round trip.
+What can a timer guarantee, and what can we learn from a single long wait?
 
-Longer term, I want to explore low-latency systems, high-performance computing (HPC) and embedded software.
+[Explore the experiment and run it yourself →](./lab/README.md)
+
+## What I’m learning next
+
+My next goal is to measure how long a message takes to travel between two processes over TCP and back on Ubuntu. Over time, I want to explore low-latency systems, high-performance computing (HPC), and embedded software.
 
 ---
 
-For permissions and restrictions, see each repository’s license and disclaimer. Please ask before commercial use or redistribution.
+Please check each repository’s license and disclaimer and ask for permission before commercial use or redistribution.
