@@ -3,6 +3,9 @@
 
 **Software Developer · Rome, Italy** · [LinkedIn](https://www.linkedin.com/in/mario-di-cristofano-b485b8321)
 
+
+**[Explore my interactive portfolio ↗](https://mariodotdev.github.io/mariodotdev/)**
+
 ---
 
 ## Driven by curiosity.
